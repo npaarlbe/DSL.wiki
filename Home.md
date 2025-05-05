@@ -299,7 +299,6 @@ iPhone sales growth q/q %
 ### Raw Output Example
 <img width="1468" alt="AllRawOutputSimple" src="https://github.com/user-attachments/assets/b7764617-8015-462e-b9b0-e9d2e70c8307" />
 
-### Associations
 
 
 ### Code Input & Output
@@ -317,11 +316,6 @@ iPhone sales growth q/q %
 It creates a graph like this for every association, and can either be line, scatter, bar, or pie based on users input. 
 <img width="620" alt="Complexg11" src="https://github.com/user-attachments/assets/2f59cebd-330f-407c-b413-038319b6fd1c" />
 
-
-### Regression Diagnostics
-<img width="385" alt="QQ1" src="https://github.com/user-attachments/assets/cfe40e29-7db4-4a9e-a1a5-c718bf537caa" />
-<img width="402" alt="ResidulePlot1" src="https://github.com/user-attachments/assets/1a5f96b9-dd41-4678-8465-61a674b66a13" />
-<img width="376" alt="ScaleLocation1" src="https://github.com/user-attachments/assets/ea502ff2-da6c-4bf6-80d5-22ba008dccd2" />
 
 ### Errors & Graceful Handling
 ![graceful2](https://github.com/user-attachments/assets/3c94b05c-ce3b-44dd-a7a7-a4138d4aea67)
