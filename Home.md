@@ -30,9 +30,17 @@ MorningStar DSL enables financial analysts to correlate and validate projections
 
 ANTLR Grammar: Parses DSL input.
 
-Java Listener: Captures DSL output and passes variables to the extractor.
+Test.txt: Input file for ANTLR Grammer.
+
+Associations.txt: Input file that Test.txt uses for Associations. 
+
+ENTIREFILE (Java):Java Listener, that Captures DSL output and passes variables to the extractor.
 
 ExcelKeywordExtractor (Java): Parses Excel using Apache POI, matches keywords and years, and outputs a formatted file.
+
+POM (XML): Depencies files that uses maven to pull in all the dependcies for the project
+
+convertHTMLtoPNG (JavaScript): Uses Puppeteer to take screenshots of the html files to add them to the output excel file as PNG images.
 
 ECharts + Puppeteer: Generates interactive graphs and captures snapshots.
 ---
