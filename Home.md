@@ -3,6 +3,168 @@
 This project automates the extraction of key metrics from Excel financial data using a custom domain-specific language (DSL). Below are screenshots and visualizations from parsing, regression, and error handling.
 
 ---
+## Grammar of DSL
+
+| Rule              | Description                                                                                           |
+|-------------------|-------------------------------------------------------------------------------------------------------|
+| `prog`            | Main entry point: expects an association block, independent/dependent file definitions, and stats.    |
+| `ass`             | Declares the file path to the keyword associations.                                                   |
+| `ind` / `dep`     | Defines independent and dependent Excel files (can include multiple `TICK` symbols with file paths).  |
+| `date`            | Specifies either a list of years (with commas) or a year range using a dash.                          |
+| `stat`            | Block that configures all analysis settings — includes date, regression, summary, listing, sort, etc. |
+| `reg`             | Specifies regression type (linear, exponential, logistic, etc.).                                      |
+| `sum`             | Toggles summary stats (`true/false`).                                                                 |
+| `listall`         | Shows all data vs. just filtered (`true/false`).                                                      |
+| `sort` / `sorttype` | Sorting logic — by year, alpha, high to low, etc.                                                   |
+| `graphtype`       | Chart type to generate: bar, line, pie, scatter.                                                      |
+
+
+grammar Expr;
+
+prog        : ass ind dep stat;
+
+ass         : ASS filePath;
+
+filePath    : absolutePath | relativePath;
+
+absolutePath: (WINDOWS_DRIVE | UNIX_ROOT) pathSegments?;
+
+relativePath: pathSegments;
+
+pathSegments: pathSegment ((UNIX_ROOT pathSegment)* | (WINDOWS pathSegment)*) |;
+pathSegment : PATHSTRINGS | DOT | DOTDOT;
+
+ind         : IND ind
+            | TICK filePath ind
+            |
+            ;
+
+dep         :
+            | DEP dep
+            | TICK filePath dep
+            |
+            ;
+
+date        : DATE EQUAL num (comma num)*
+            | DATE EQUAL num dash num;
+
+dash        : DASH;
+comma       : COMMA;
+
+DASH        : ' ' '-' ' ';
+COMMA       : ',';
+
+num         : NUM;
+DATE        : 'date';
+
+stat        : date reg sum listall sort sorttype graphtype;
+
+graphtype   : GRAPH EQUAL graphtypes;
+GRAPH       : 'graph' | 'Graph';
+
+graphtypes  : bar
+            | line
+            | pie
+            | scatter;
+
+bar         : BAR;
+line        : LINE;
+pie         : PIE;
+scatter     : SCATTER;
+
+BAR         : 'bar' | 'Bar';
+LINE        : 'line' | 'Line';
+PIE         : 'pie' | 'Pie';
+SCATTER     : 'scatter' | 'Scatter';
+
+reg         : REGRESSION EQUAL regtypes
+            |
+            ;
+
+regtypes    : linear
+            | exponential
+            | log
+            | multiple
+            | logistic
+            | ridge;
+
+linear      : LINEAR;
+exponential : EXPONENTIAL;
+log         : LOG;
+multiple    : MULTIPLE;
+logistic    : LOGISTIC;
+ridge       : RIDGE;
+regression  : REGRESSION;
+
+sum         : SUMMARY EQUAL TRUE
+            | SUMMARY EQUAL FALSE
+            |
+            ;
+
+listall     : LISTALL EQUAL TRUE
+            | LISTALL EQUAL FALSE
+            |
+            ;
+
+sort        : SORT EQUAL YEAR
+            | SORT EQUAL
+            |
+            ;
+
+sorttype    : SORTTYPE EQUAL HIGHTOLOW
+            | SORTTYPE EQUAL ALPHA
+            | SORTTYPE EQUAL LOWTOHIGH
+            | SORTTYPE EQUAL BACKALPHA
+            |
+            ;
+
+LINEAR        : 'linear' | 'Linear';
+EXPONENTIAL   : 'exponential' | 'Exponential';
+LOG           : 'log' | 'Log';
+MULTIPLE      : 'multiple' | 'Multiple';
+LOGISTIC      : 'logistic' | 'Logistic';
+RIDGE         : 'ridge' | 'Ridge';
+
+TRUE          : 'true' | 'True';
+FALSE         : 'false' | 'False';
+
+WINDOWS_DRIVE : [a-zA-Z] ':';
+UNIX_ROOT     : '/';
+WINDOWS       : '\\';
+DOT           : '.';
+DOTDOT        : '..';
+SLASH         : '/' | '\\';
+
+HIGHTOLOW     : 'HighToLow';
+ALPHA         : 'Alpha';
+LOWTOHIGH     : 'LowToHigh';
+BACKALPHA     : 'BackAlpha';
+YEAR          : 'year';
+
+REGRESSION    : 'regression';
+SORTTYPE      : 'sorttype';
+SORT          : 'sort';
+LISTALL       : 'listall';
+SUMMARY       : 'summary';
+EQUAL         : '=';
+COLON         : ':';
+ASS           : 'Association:';
+IND           : 'Independent:';
+DEP           : 'Dependent:';
+TICK          : [A-Z]+;
+NUM           : [1-9][0-9][0-9][0-9];
+PATHSTRINGS   : [a-zA-Z0-9_.-]+;
+
+WSPACE        : ' ' -> skip;
+WS            : [ \t\r\n]+ -> skip;
+
+
+
+
+<img width="703" alt="ParseTreeCenter" src="https://github.com/user-attachments/assets/6db5bb99-60b7-4fdc-a9f7-58268d7690c6" />
+<img width="656" alt="ParseTreeLeft" src="https://github.com/user-attachments/assets/d2fb0b2f-78ec-4614-9d47-25e7822d3720" />
+<img width="1176" alt="ParseTreeRight" src="https://github.com/user-attachments/assets/6901df81-712b-45ea-939d-72a92a2194bb" />
+<img width="647" alt="FullParseTree" src="https://github.com/user-attachments/assets/2e522222-84dd-441e-8514-ed49b8d8c692" />
 
 ## 📊 Screenshots and Outputs
 
@@ -19,7 +181,6 @@ This project automates the extraction of key metrics from Excel financial data u
 
 ### Code Input & Output
 <img width="520" alt="ComplexCode1" src="https://github.com/user-attachments/assets/7488eb6e-bc74-49a9-9a5c-665256737077" />
-<img width="1368" alt="Excel" src="https://github.com/user-attachments/assets/d6ea24c3-0f24-45ce-a568-3b19264575f0" />
 <img width="1582" alt="excelout1" src="https://github.com/user-attachments/assets/8d58208b-f58d-41f2-92b0-e93999084c56" />
 <img width="1582" alt="excelout2" src="https://github.com/user-attachments/assets/cb773a68-0105-44de-bd6a-43525f217d68" />
 
@@ -31,11 +192,6 @@ This project automates the extraction of key metrics from Excel financial data u
 <img width="612" alt="Complexg6" src="https://github.com/user-attachments/assets/7089189e-c36a-478f-9626-74bdaa85c99d" />
 <img width="620" alt="Complexg11" src="https://github.com/user-attachments/assets/2f59cebd-330f-407c-b413-038319b6fd1c" />
 
-### Parse Tree & Grammar
-<img width="703" alt="ParseTreeCenter" src="https://github.com/user-attachments/assets/6db5bb99-60b7-4fdc-a9f7-58268d7690c6" />
-<img width="656" alt="ParseTreeLeft" src="https://github.com/user-attachments/assets/d2fb0b2f-78ec-4614-9d47-25e7822d3720" />
-<img width="1176" alt="ParseTreeRight" src="https://github.com/user-attachments/assets/6901df81-712b-45ea-939d-72a92a2194bb" />
-<img width="647" alt="FullParseTree" src="https://github.com/user-attachments/assets/2e522222-84dd-441e-8514-ed49b8d8c692" />
 
 ### Regression Diagnostics
 <img width="385" alt="QQ1" src="https://github.com/user-attachments/assets/cfe40e29-7db4-4a9e-a1a5-c718bf537caa" />
