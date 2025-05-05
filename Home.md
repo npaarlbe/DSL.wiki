@@ -201,9 +201,12 @@ sorttype = BackAlpha
 graph = scatter
 
 ```
+
 <img width="520" alt="ComplexCode1" src="https://github.com/user-attachments/assets/7488eb6e-bc74-49a9-9a5c-665256737077" />
+
 ### Association File Examples
 If the current graph label (e.g., graph1) is the same as the previous one, the system adds the matching data to a combined graph. This behavior is optional and allows grouping multiple metrics into a single visualization when desired.
+
 ```
 graph1 = est. iPhone main model units
 graph2 = est. iPhone main model units growth y/y %
@@ -233,6 +236,7 @@ graph5 = est. iPhone SE/Older ASP
 graph6 = est. iPhone SE/Older ASP growth y/y %
 ```
 Another Example of Associations
+
 ```
 iPhone reported revenue
 iPhone sales growth y/y %
