@@ -25,6 +25,16 @@ MorningStar DSL enables financial analysts to correlate and validate projections
 🧼 Graceful error handling and logging
 
 🧠 Graphs stored as interactive HTML and embedded PNG
+
+# 🏗️ Architecture
+
+ANTLR Grammar: Parses DSL input.
+
+Java Listener: Captures DSL output and passes variables to the extractor.
+
+ExcelKeywordExtractor (Java): Parses Excel using Apache POI, matches keywords and years, and outputs a formatted file.
+
+ECharts + Puppeteer: Generates interactive graphs and captures snapshots.
 ---
 ## Grammar of DSL
 
