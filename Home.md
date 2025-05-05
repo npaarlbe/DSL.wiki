@@ -2,6 +2,29 @@
 
 This project automates the extraction of key metrics from Excel financial data using a custom domain-specific language (DSL). Below are screenshots and visualizations from parsing, regression, and error handling.
 
+# 🚀 Project Overview
+
+MorningStar DSL enables financial analysts to correlate and validate projections across multiple company workbooks, especially when metrics vary in terminology. The system uses a DSL input file to define associations, specify independent/dependent Excel sources, and generate analysis through regression, filtering, sorting, and charting.
+
+# 🗞 Features
+
+✅ DSL grammar to describe associations, data files, filters, and visual outputs
+
+📊 Automatically pulls metrics from Excel using keywords
+
+📈 Produces combined or individual graphs (bar, line, pie, scatter)
+
+🔍 Supports regression (linear, exponential, logistic, etc.)
+
+🫲 Summary statistics (optional)
+
+📅 Date filtering via ranges or lists
+
+📂 Sorts data by alpha/numeric rules
+
+🧼 Graceful error handling and logging
+
+🧠 Graphs stored as interactive HTML and embedded PNG
 ---
 ## Grammar of DSL
 
