@@ -272,6 +272,8 @@ iPhone sales growth q/q %
 <img width="615" alt="Complexg3" src="https://github.com/user-attachments/assets/2f14d0e2-c467-4e68-bc37-6ed3715cf767" />
 <img width="612" alt="Complexg5" src="https://github.com/user-attachments/assets/877f4916-21d1-4330-9773-8e34dced49c3" />
 <img width="612" alt="Complexg6" src="https://github.com/user-attachments/assets/7089189e-c36a-478f-9626-74bdaa85c99d" />
+
+It creates a graph like this for every association, and can either be line, scatter, bar, or pie based on users input. 
 <img width="620" alt="Complexg11" src="https://github.com/user-attachments/assets/2f59cebd-330f-407c-b413-038319b6fd1c" />
 
 
