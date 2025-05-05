@@ -18,7 +18,7 @@ This project automates the extraction of key metrics from Excel financial data u
 | `sort` / `sorttype` | Sorting logic — by year, alpha, high to low, etc.                                                   |
 | `graphtype`       | Chart type to generate: bar, line, pie, scatter.                                                      |
 
-
+```
 grammar Expr;
 
 prog        : ass ind dep stat;
@@ -158,15 +158,95 @@ PATHSTRINGS   : [a-zA-Z0-9_.-]+;
 WSPACE        : ' ' -> skip;
 WS            : [ \t\r\n]+ -> skip;
 
-
-
+```
 
 <img width="703" alt="ParseTreeCenter" src="https://github.com/user-attachments/assets/6db5bb99-60b7-4fdc-a9f7-58268d7690c6" />
 <img width="656" alt="ParseTreeLeft" src="https://github.com/user-attachments/assets/d2fb0b2f-78ec-4614-9d47-25e7822d3720" />
 <img width="1176" alt="ParseTreeRight" src="https://github.com/user-attachments/assets/6901df81-712b-45ea-939d-72a92a2194bb" />
 <img width="647" alt="FullParseTree" src="https://github.com/user-attachments/assets/2e522222-84dd-441e-8514-ed49b8d8c692" />
 
+
+## Input File Example 
+
+| File           | Role                                                                 |
+|---------------------|----------------------------------------------------------------------|
+| **DSL Input File**  | Directs the parser to analyze specific files with specific commands. |
+| **Association File**| Maps search keywords to graph IDs for grouped visual output. 
+
+### DSL Input File Example
+```
+Association:
+    Association/Associations.txt
+
+Independent:
+    AAPL
+    /ada/file.txt
+
+Dependent:
+    NEWTICK
+    Excel/NAS_AMZN_CashFlowModel_20250207.xlsm
+    AAPL
+    Excel/NYS_VZ_CashFlowModel_20250219COPY.xlsm
+
+date= 2022 - 2028
+regression = Linear
+summary = true
+
+listall = False
+
+sort = year
+
+sorttype = BackAlpha
+
+graph = scatter
+
+```
+<img width="520" alt="ComplexCode1" src="https://github.com/user-attachments/assets/7488eb6e-bc74-49a9-9a5c-665256737077" />
+### Association File Examples
+If the current graph label (e.g., graph1) is the same as the previous one, the system adds the matching data to a combined graph. This behavior is optional and allows grouping multiple metrics into a single visualization when desired.
+```
+graph1 = est. iPhone main model units
+graph2 = est. iPhone main model units growth y/y %
+graph3 =  est. iPhone Pro revenue
+graph4 = est. iPhone Pro sales growth y/y %
+graph1 = est. iPhone Pro units
+graph2 = est. iPhone Pro units growth y/y %
+graph5 =  est. iPhone Pro ASP
+graph4 = est. iPhone Pro ASP growth y/y %
+graph3 =  est. iPhone main model revenue
+graph4 = est. iPhone main model sales growth y/y %
+graph1 = est. iPhone main model units
+graph2 = est. iPhone main model units growth y/y %
+graph5 =  est. iPhone main model ASP
+graph6 = est. iPhone main model ASP growth y/y %
+graph3 =  est. iPhone last year model revenue
+graph4 = est. iPhone last year model sales growth y/y %
+graph1 = est. iPhone last year model units
+graph2 = est. iPhone last year model units growth y/y %
+graph5 = est. iPhone last year model ASP
+graph6 = est. iPhone last year model ASP growth y/y %
+graph3 = est. iPhone SE & Older revenue
+graph4 = est. iPhone SE/Older sales growth y/y %
+graph1 = est. iPhone SE/Older units
+graph2 = est. iPhone SE/Older units growth y/y %
+graph5 = est. iPhone SE/Older ASP
+graph6 = est. iPhone SE/Older ASP growth y/y %
+```
+Another Example of Associations
+```
+iPhone reported revenue
+iPhone sales growth y/y %
+iPhone sales growth q/q %
+```
+<img width="567" alt="ComplexAss1" src="https://github.com/user-attachments/assets/daa0d952-16cd-4d3d-a1c4-e2eeef5a789e" />
+
+## Excel Files 
+
+
+
 ## 📊 Screenshots and Outputs
+
+
 
 ### Complex Excel Output
 <img width="1468" alt="AllExcelComplex1" src="https://github.com/user-attachments/assets/ab84e6f9-c0b5-4987-aca6-4a71bea70c92" />
@@ -175,12 +255,10 @@ WS            : [ \t\r\n]+ -> skip;
 <img width="1468" alt="AllRawOutputSimple" src="https://github.com/user-attachments/assets/b7764617-8015-462e-b9b0-e9d2e70c8307" />
 
 ### Associations
-<img width="579" alt="Assosiation1" src="https://github.com/user-attachments/assets/7fac1202-565f-455a-8a6d-1f56b08653e4" />
-<img width="580" alt="Assosiations2" src="https://github.com/user-attachments/assets/22aaf260-4780-4f41-8da7-0f417dac75cb" />
-<img width="567" alt="ComplexAss1" src="https://github.com/user-attachments/assets/daa0d952-16cd-4d3d-a1c4-e2eeef5a789e" />
+
 
 ### Code Input & Output
-<img width="520" alt="ComplexCode1" src="https://github.com/user-attachments/assets/7488eb6e-bc74-49a9-9a5c-665256737077" />
+
 <img width="1582" alt="excelout1" src="https://github.com/user-attachments/assets/8d58208b-f58d-41f2-92b0-e93999084c56" />
 <img width="1582" alt="excelout2" src="https://github.com/user-attachments/assets/cb773a68-0105-44de-bd6a-43525f217d68" />
 
