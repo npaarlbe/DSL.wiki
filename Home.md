@@ -1,3 +1,4 @@
+
 # 🌟 Welcome to the MorningStar Wiki!
 
 This project automates the extraction of key metrics from Excel financial data using a custom domain-specific language (DSL). Below are screenshots and visualizations from parsing, regression, and error handling.
@@ -8,41 +9,41 @@ MorningStar DSL enables financial analysts to correlate and validate projections
 
 #  Features
 
- DSL grammar to describe associations, data files, filters, and visual outputs
+* DSL grammar to describe associations, data files, filters, and visual outputs
 
- Automatically pulls metrics from Excel using keywords
+* Automatically pulls metrics from Excel using keywords
 
- Produces combined or individual graphs (bar, line, pie, scatter)
+* Produces combined or individual graphs (bar, line, pie, scatter)
 
- Supports regression (linear, exponential, logistic, etc.)
+* Supports regression (linear, exponential, logistic, etc.)
 
- Summary statistics (optional)
+* Summary statistics (optional)
 
- Date filtering via ranges or lists
+* Date filtering via ranges or lists
 
- Sorts data by alpha/numeric rules
+* Sorts data by alpha/numeric rules
 
- Graceful error handling and logging
+* Graceful error handling and logging
 
- Graphs stored as interactive HTML and embedded PNG
+* Graphs stored as interactive HTML and embedded PNG
 
 #  Architecture
 
-ANTLR Grammar: Parses DSL input.
+* ANTLR Grammar: Parses DSL input.
 
-Test.txt: Input file for ANTLR Grammer.
+* Test.txt: Input file for ANTLR Grammer.
 
-Associations.txt: Input file that Test.txt uses for Associations. 
+* Associations.txt: Input file that Test.txt uses for Associations. 
 
-ENTIREFILE (Java):Java Listener, that Captures DSL output and passes variables to the extractor.
+* ENTIREFILE (Java):Java Listener, that Captures DSL output and passes variables to the extractor.
 
-ExcelKeywordExtractor (Java): Parses Excel using Apache POI, matches keywords and years, and outputs a formatted file.
+* ExcelKeywordExtractor (Java): Parses Excel using Apache POI, matches keywords and years, and outputs a formatted file.
 
-POM (XML): Depencies files that uses maven to pull in all the dependcies for the project
+* POM (XML): Depencies files that uses maven to pull in all the dependcies for the project
 
-convertHTMLtoPNG (JavaScript): Uses Puppeteer to take screenshots of the html files to add them to the output excel file as PNG images.
+* convertHTMLtoPNG (JavaScript): Uses Puppeteer to take screenshots of the html files to add them to the output excel file as PNG images.
 
-ECharts + Puppeteer: Generates interactive graphs and captures snapshots.
+* ECharts + Puppeteer: Generates interactive graphs and captures snapshots.
 ---
 ## Grammar of DSL
 
