@@ -328,7 +328,8 @@ It creates a graph like this for every association, and can either be line, scat
 ---
 
 ## 🧠 Contributions
-Created by Caleb Hodel and Nate Paarlberg | COS 382 Final Project  
+Created by Caleb Hodel and Nate Paarlberg | COS 382 Final Project 
+Help from Jon Denning for overseeing this project and help along the way 
 Built in Java using Apache POI and ANTLR  
 Charts via ECharts → Headless Puppeteer snapshot
 
