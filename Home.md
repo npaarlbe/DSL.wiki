@@ -48,6 +48,7 @@ MorningStar DSL enables financial analysts to correlate and validate projections
 * ECharts + Puppeteer: Generates interactive graphs and captures snapshots.
 
 <img width="634" alt="Screenshot 2025-05-06 at 1 51 29 PM" src="https://github.com/user-attachments/assets/744e4f91-ea0e-4b33-a809-e237d819b486" />
+
 ---
 ## Grammar of DSL
 
