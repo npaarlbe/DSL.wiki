@@ -49,6 +49,14 @@ MorningStar DSL enables financial analysts to correlate and validate projections
 
 <img width="634" alt="Screenshot 2025-05-06 at 1 51 29 PM" src="https://github.com/user-attachments/assets/744e4f91-ea0e-4b33-a809-e237d819b486" />
 
+1. User writes DSL input and association files
+2. ANTLR parses DSL grammar and stores commands via listener
+3. Java listener sends file paths, filters, and keywords to ExcelKeywordExtractor
+4. Apache POI extracts matching rows from Excel files
+5. Graphs generated via ECharts and converted to PNG with Puppeteer
+6. Outputs saved into new Excel file with summary table and graphs
+
+
 ---
 ## Grammar of DSL
 
