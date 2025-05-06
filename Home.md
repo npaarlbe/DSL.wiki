@@ -1,4 +1,6 @@
 
+
+
 # 🌟 Welcome to the MorningStar Wiki!
 
 This project automates the extraction of key metrics from Excel financial data using a custom domain-specific language (DSL). Below are screenshots and visualizations from parsing, regression, and error handling.
@@ -44,6 +46,8 @@ MorningStar DSL enables financial analysts to correlate and validate projections
 * convertHTMLtoPNG (JavaScript): Uses Puppeteer to take screenshots of the html files to add them to the output excel file as PNG images.
 
 * ECharts + Puppeteer: Generates interactive graphs and captures snapshots.
+
+<img width="634" alt="Screenshot 2025-05-06 at 1 51 29 PM" src="https://github.com/user-attachments/assets/744e4f91-ea0e-4b33-a809-e237d819b486" />
 ---
 ## Grammar of DSL
 
