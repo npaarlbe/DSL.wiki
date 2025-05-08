@@ -339,8 +339,22 @@ It creates a graph like this for every association, and can either be line, scat
 <img width="1278" alt="fail2" src="https://github.com/user-attachments/assets/2f33a9b9-ee48-4092-aeff-dbb9ba719049" />
 
 ---
+## meaningful and non-trivial application example
 
-## 🧠 Contributions
+---
+## Validate the output of your DSL for the application example
+
+---
+## Discuss how the DSL compares to generating the same output with a general-purpose language or by hand
+
+---
+## Clearly indicate which group member is responsible for each portion of the project.
+| Person           | Role                                                                 |
+|---------------------|----------------------------------------------------------------------|
+| **Nate Paarlberg**  |  |
+| **Caleb Hodel**| |
+---
+## Contributions
 Created by Caleb Hodel and Nate Paarlberg | COS 382 Final Project 
 Help from Jon Denning for overseeing this project and help along the way 
 Built in Java using Apache POI and ANTLR  
