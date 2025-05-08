@@ -332,8 +332,28 @@ iPhone sales growth q/q %
 ---
 ## Validate the output of your DSL for the application example
 * DSL input file that was parsed by ANTLR
-<img width="520" alt="ComplexCode1" src="https://github.com/user-attachments/assets/7488eb6e-bc74-49a9-9a5c-665256737077" />
+```
+Association:
+    Association/Associations.txt
 
+
+Dependent:
+    AAPL
+    Excel/NYS_VZ_CashFlowModel_20250219COPY.xlsm
+
+date= 2022 - 2028
+regression = Linear
+summary = true
+
+listall = False
+
+sort = year
+
+sorttype = BackAlpha
+
+graph = scatter
+
+```
 * Association File Used
 <img width="567" alt="ComplexAss1" src="https://github.com/user-attachments/assets/daa0d952-16cd-4d3d-a1c4-e2eeef5a789e" />
 
