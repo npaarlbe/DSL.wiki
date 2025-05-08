@@ -1,7 +1,4 @@
-
-
-
-# 🌟 Welcome to the MorningStar Wiki!
+# Welcome to the MorningStar Wiki!
 
 This project automates the extraction of key metrics from Excel financial data using a custom domain-specific language (DSL). Below are screenshots and visualizations from parsing, regression, and error handling.
 
@@ -367,8 +364,15 @@ graph = scatter
 <img width="612" alt="Complexg5" src="https://github.com/user-attachments/assets/877f4916-21d1-4330-9773-8e34dced49c3" />
 <img width="612" alt="Complexg6" src="https://github.com/user-attachments/assets/7089189e-c36a-478f-9626-74bdaa85c99d" />
 
-* The indidual graph for each association with trend lines
+* The indidual graph for each association with linear regression as trendiness
 <img width="620" alt="Complexg11" src="https://github.com/user-attachments/assets/2f59cebd-330f-407c-b413-038319b6fd1c" />
+
+* Summary that was sorted by year
+
+<img width="1450" alt="Screenshot 2025-05-08 at 11 47 23 AM" src="https://github.com/user-attachments/assets/2b6ca5ea-5996-4ab2-94c5-9c25ab25fbd7" />
+<img width="1450" alt="Screenshot 2025-05-08 at 11 47 30 AM" src="https://github.com/user-attachments/assets/5f60c7d0-3066-4559-9faf-21c9ce7d1a6d" />
+<img width="1450" alt="Screenshot 2025-05-08 at 11 47 35 AM" src="https://github.com/user-attachments/assets/e9b32a52-3370-4b29-8ef9-8204f526d4a7" />
+
 
 ---
 ## Discuss how the DSL compares to generating the same output with a general-purpose language or by hand
