@@ -364,7 +364,7 @@ graph = scatter
 ---
 ## Discuss how the DSL compares to generating the same output with a general-purpose language or by hand
 
-The DSL allows a financial invester, bankker or analyst to find the st
+Using this DSL is way easier and faster than doing the same thing with a general-purpose language like Java or Python, or by hand in Excel. With the DSL, a financial user like an analyst or banker can just write a short input file that tells the system what data to pull, what years to include, and how to sort or graph it. That’s it. If you were doing this in Java, you’d have to write a full program that handles file input, filtering, sorting, matching keywords, and generating graphs — which would take a lot more time and technical knowledge. And doing it manually in Excel would mean opening every file, searching for the right keywords, checking column headers for the right years, copying things out, and building graphs one by one. When you're dealing with many big Excel models, that could take hours just to find and organize the right data. The DSL makes all of that automatic and scalable, so the user only has to focus on what they want to see, and not how to get it.
 
 ---
 ## Clearly indicate which group member is responsible for each portion of the project.
