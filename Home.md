@@ -294,19 +294,6 @@ iPhone sales growth q/q %
 ```
 
 
-## 📊 Screenshots and Outputs
-
-
-
-
-
-### Code Input & Output
-
-<img width="1582" alt="excelout1" src="https://github.com/user-attachments/assets/8d58208b-f58d-41f2-92b0-e93999084c56" />
-<img width="1582" alt="excelout2" src="https://github.com/user-attachments/assets/cb773a68-0105-44de-bd6a-43525f217d68" />
-
-
-
 ### Errors & Graceful Handling
 ![graceful2](https://github.com/user-attachments/assets/3c94b05c-ce3b-44dd-a7a7-a4138d4aea67)
 ![GracefuleError1](https://github.com/user-attachments/assets/f58f13c8-9722-4270-bde1-db97fb42b489)
@@ -377,12 +364,15 @@ graph = scatter
 ---
 ## Discuss how the DSL compares to generating the same output with a general-purpose language or by hand
 
+The DSL allows a financial invester, bankker or analyst to find the st
+
 ---
 ## Clearly indicate which group member is responsible for each portion of the project.
 | Person           | Role                                                                 |
 |---------------------|----------------------------------------------------------------------|
-| **Nate Paarlberg**  |  |
+| **Nate Paarlberg**  | For this project, I mostly worked on the ExcelKeywordExtractor file. I focused on using Apache POI to go through a database of Excel files and pull out the specific associations and years we needed. I encorporate Echarts github, to create charts, and used pupiteer to add the charts to the output excel file. I focussed on using the variables and data from the input text file that was parsed, and using those to do everything we needed to do to find the correct information.  |
 | **Caleb Hodel**| |
+| **Together**| |
 ---
 ## Contributions
 Created by Caleb Hodel and Nate Paarlberg | COS 382 Final Project 
