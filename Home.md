@@ -257,8 +257,6 @@ graph = scatter
 
 ```
 
-<img width="520" alt="ComplexCode1" src="https://github.com/user-attachments/assets/7488eb6e-bc74-49a9-9a5c-665256737077" />
-
 ### Association File Examples
 If the current graph label (e.g., graph1) is the same as the previous one, the system adds the matching data to a combined graph. This behavior is optional and allows grouping multiple metrics into a single visualization when desired.
 
@@ -297,21 +295,11 @@ iPhone reported revenue
 iPhone sales growth y/y %
 iPhone sales growth q/q %
 ```
-<img width="567" alt="ComplexAss1" src="https://github.com/user-attachments/assets/daa0d952-16cd-4d3d-a1c4-e2eeef5a789e" />
-
-## Excel Files 
-
 
 
 ## 📊 Screenshots and Outputs
 
 
-
-### Complex Excel Output
-<img width="1468" alt="AllExcelComplex1" src="https://github.com/user-attachments/assets/ab84e6f9-c0b5-4987-aca6-4a71bea70c92" />
-
-### Raw Output Example
-<img width="1468" alt="AllRawOutputSimple" src="https://github.com/user-attachments/assets/b7764617-8015-462e-b9b0-e9d2e70c8307" />
 
 
 
@@ -320,15 +308,6 @@ iPhone sales growth q/q %
 <img width="1582" alt="excelout1" src="https://github.com/user-attachments/assets/8d58208b-f58d-41f2-92b0-e93999084c56" />
 <img width="1582" alt="excelout2" src="https://github.com/user-attachments/assets/cb773a68-0105-44de-bd6a-43525f217d68" />
 
-### Graph Outputs
-<img width="620" alt="Complexg1" src="https://github.com/user-attachments/assets/16dd38c3-b910-4257-8bdf-79e01564e204" />
-<img width="614" alt="Complexg2" src="https://github.com/user-attachments/assets/4b5af411-74dc-40fc-95ba-ecce4a40a4a5" />
-<img width="615" alt="Complexg3" src="https://github.com/user-attachments/assets/2f14d0e2-c467-4e68-bc37-6ed3715cf767" />
-<img width="612" alt="Complexg5" src="https://github.com/user-attachments/assets/877f4916-21d1-4330-9773-8e34dced49c3" />
-<img width="612" alt="Complexg6" src="https://github.com/user-attachments/assets/7089189e-c36a-478f-9626-74bdaa85c99d" />
-
-It creates a graph like this for every association, and can either be line, scatter, bar, or pie based on users input. 
-<img width="620" alt="Complexg11" src="https://github.com/user-attachments/assets/2f59cebd-330f-407c-b413-038319b6fd1c" />
 
 
 ### Errors & Graceful Handling
@@ -341,8 +320,35 @@ It creates a graph like this for every association, and can either be line, scat
 ---
 ## meaningful and non-trivial application example
 
+* The MorningStar DSL was tested on a non-trivial use case involving multi-year financial projections for Apple’s iPhone product lines, sourced from separate Excel files with varying metric names. The DSL allowed the user to:
+
+* Parse multiple Excel models for tickers like AAPL, 
+* Extract metrics with inconsistent labels (e.g., "est. iPhone Pro units" vs "iPhone sales growth y/y %")
+* Group multiple metrics under the same chart using shared graphX labels
+* Generate visual regression trends (e.g., linear and exponential) to forecast performance
+* Create output files with both summary statistics and PNG chart exports
+* This example replicates what an equity research analyst or investment firm would need to do when aggregating and comparing projections from different models or analysts.
+
 ---
 ## Validate the output of your DSL for the application example
+* DSL input file that was parsed by ANTLR
+<img width="520" alt="ComplexCode1" src="https://github.com/user-attachments/assets/7488eb6e-bc74-49a9-9a5c-665256737077" />
+
+* Association File Used
+<img width="567" alt="ComplexAss1" src="https://github.com/user-attachments/assets/daa0d952-16cd-4d3d-a1c4-e2eeef5a789e" />
+
+* Output excel file with the data from each association
+<img width="1468" alt="AllExcelComplex1" src="https://github.com/user-attachments/assets/ab84e6f9-c0b5-4987-aca6-4a71bea70c92" />
+
+* The combined graphs
+<img width="620" alt="Complexg1" src="https://github.com/user-attachments/assets/16dd38c3-b910-4257-8bdf-79e01564e204" />
+<img width="614" alt="Complexg2" src="https://github.com/user-attachments/assets/4b5af411-74dc-40fc-95ba-ecce4a40a4a5" />
+<img width="615" alt="Complexg3" src="https://github.com/user-attachments/assets/2f14d0e2-c467-4e68-bc37-6ed3715cf767" />
+<img width="612" alt="Complexg5" src="https://github.com/user-attachments/assets/877f4916-21d1-4330-9773-8e34dced49c3" />
+<img width="612" alt="Complexg6" src="https://github.com/user-attachments/assets/7089189e-c36a-478f-9626-74bdaa85c99d" />
+
+* The indidual graph for each association with trend lines
+<img width="620" alt="Complexg11" src="https://github.com/user-attachments/assets/2f59cebd-330f-407c-b413-038319b6fd1c" />
 
 ---
 ## Discuss how the DSL compares to generating the same output with a general-purpose language or by hand
